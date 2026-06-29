@@ -1,0 +1,420 @@
+/* ==========================================================================
+   AESTHETIC SKY & PASTEL COLOR SYSTEM
+   ========================================================================== */
+:root {
+    --pink-accent: #ff85a1;
+    --pink-dark: #ff477e;
+    --text-white: #ffffff;
+    --text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    --border-dashed: 2.5px dashed rgba(255, 255, 255, 0.7);
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --transition-slide: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    --transition-smooth: all 0.4s ease;
+}
+
+/* ==========================================================================
+   GLOBAL RESET & LAYOUT
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-sans);
+}
+
+body {
+    background-image: url('bg_sky.jpg');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Overlay for falling hearts */
+#heartCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   WELCOME SCREEN OVERLAY
+   ========================================================================== */
+.welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: opacity 0.8s ease;
+}
+
+.welcome-box {
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+}
+
+.heart-pulse {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: pulseHeart 1.4s infinite alternate cubic-bezier(0.25, 0.8, 0.25, 1);
+    filter: drop-shadow(0 0 15px rgba(255, 71, 126, 0.6));
+}
+
+.welcome-box h2 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    text-shadow: var(--text-shadow);
+    margin-bottom: 10px;
+}
+
+.welcome-box p {
+    font-size: 0.95rem;
+    font-weight: 500;
+    opacity: 0.9;
+    letter-spacing: 1px;
+    text-shadow: var(--text-shadow);
+}
+
+/* ==========================================================================
+   APP CAROUSEL CONTAINER (Mobile-first center card)
+   ========================================================================== */
+.app-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Card Slider Wrapper */
+.slider-wrapper {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 30px;
+}
+
+/* Slides Track (horizontal stripe) */
+.slides-track {
+    display: flex;
+    width: 500%; /* 5 slides = 500% */
+    transition: var(--transition-slide);
+    cursor: grab;
+}
+
+.slides-track:active {
+    cursor: grabbing;
+}
+
+/* Individual Slide Card */
+.slide-card {
+    width: 20%; /* 1/5 of the track */
+    flex: 0 0 20%;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Glassmorphism Frosted Card */
+.card-glass {
+    background: rgba(255, 255, 255, 0.18);
+    border: var(--border-dashed);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 28px;
+    padding: 40px 25px;
+    width: 100%;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Sticker circular placeholder */
+.sticker-container {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #ffffff;
+    background-color: #ffffff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    margin-bottom: 30px;
+    transition: var(--transition-smooth);
+}
+
+.slide-card:hover .sticker-container {
+    transform: scale(1.05) rotate(3deg);
+}
+
+.sticker-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Typography styles inside Card */
+.main-text {
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    text-shadow: var(--text-shadow);
+}
+
+.text-pink {
+    color: var(--pink-dark);
+    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.5);
+}
+
+.text-white {
+    color: var(--text-white);
+}
+
+.font-highlight {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-style: italic;
+}
+
+.helper-text {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 25px;
+    text-shadow: var(--text-shadow);
+}
+
+/* ==========================================================================
+   NAVIGATION DOTS
+   ========================================================================== */
+.nav-dots {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dot.active {
+    background: var(--pink-dark);
+    transform: scale(1.35);
+    box-shadow: 0 0 10px rgba(255, 71, 126, 0.6);
+}
+
+/* ==========================================================================
+   FLOATING MUSIC CONTROLLER
+   ========================================================================== */
+.music-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-accent) 0%, var(--pink-dark) 100%);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 71, 126, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.music-toggle:hover {
+    transform: scale(1.08) rotate(5deg);
+}
+
+.music-toggle.playing {
+    animation: rotateLoop 6s linear infinite;
+}
+
+.music-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.music-tooltip {
+    position: absolute;
+    right: 50px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--border-glass);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--pink-dark);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(10px);
+    transition: var(--transition-smooth);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.music-toggle:hover .music-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ==========================================================================
+   ANIMATIONS KEYFRAMES
+   ========================================================================== */
+@keyframes pulseHeart {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); }
+}
+
+@keyframes rotateLoop {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 480px) {
+    .app-container {
+        max-width: 100%;
+        padding: 15px;
+    }
+    
+    .card-glass {
+        min-height: 350px;
+        padding: 30px 20px;
+    }
+    
+    .sticker-container {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 20px;
+    }
+    
+    .main-text {
+        font-size: 1.05rem;
+    }
+    
+    .font-highlight {
+        font-size: 1.25rem;
+    }
+}
+
+/* ==========================================================================
+   INTERACTIVE PENUTUP / HEART BUTTON
+   ========================================================================== */
+.btn-heart-pulse {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 10px 25px rgba(255, 71, 126, 0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    margin: 25px auto 10px auto;
+    transition: var(--transition-smooth);
+    outline: none;
+    animation: pulseHeartBtn 1.2s infinite cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+.btn-heart-pulse:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 30px rgba(255, 71, 126, 0.5);
+}
+
+.btn-heart-pulse:active {
+    transform: scale(0.95);
+}
+
+.heart-icon {
+    font-size: 2.6rem;
+    display: inline-block;
+    line-height: 1;
+}
+
+.text-tap-heart {
+    font-family: var(--font-heading);
+    font-size: 1.4rem !important;
+    letter-spacing: 1px;
+}
+
+.penutup-interact,
+.penutup-final {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+}
+
+.hidden-opacity-slide {
+    opacity: 0;
+    pointer-events: none;
+    height: 0;
+    overflow: hidden;
+    transform: scale(0.9);
+}
+
+.final-message-text {
+    font-size: 1.12rem !important;
+    line-height: 1.7 !important;
+}
+
+@keyframes pulseHeartBtn {
+    0% { transform: scale(1); box-shadow: 0 8px 20px rgba(255, 71, 126, 0.3); }
+    50% { transform: scale(1.1); box-shadow: 0 12px 30px rgba(255, 71, 126, 0.5); }
+    100% { transform: scale(1); box-shadow: 0 8px 20px rgba(255, 71, 126, 0.3); }
+}

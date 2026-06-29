@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aloo Riskyaaa... 👋</title>
+    <meta name="description" content="Website romantis interaktif sederhana untuk Riskya terkasih.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas for falling hearts -->
+    <canvas id="heartCanvas"></canvas>
+
+    <!-- Floating Audio Toggle -->
+    <button id="musicToggle" class="music-toggle" aria-label="Toggle Music">
+        <svg class="music-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+        <span class="music-tooltip">Putar Musik 🎵</span>
+    </button>
+
+    <!-- Preloader / Screen Tap to Start -->
+    <div id="welcomeOverlay" class="welcome-overlay">
+        <div class="welcome-box">
+            <div class="heart-pulse">❤️</div>
+            <h2>Ada Pesan untuk Riskya 🌸</h2>
+            <p>Ketuk di mana saja untuk membuka pesan... ✨</p>
+        </div>
+    </div>
+
+    <!-- Main Carousel App (Glassmorphism Cards) -->
+    <div id="appContainer" class="app-container hidden">
+        <div class="slider-wrapper">
+            <div class="slides-track" id="slidesTrack">
+                
+                <!-- Halaman 1 (Cover / Pembuka) -->
+                <div class="slide-card">
+                    <div class="card-glass">
+                        <div class="sticker-container">
+                            <img src="sticker1.jpg" alt="Pentol Menyapa" class="sticker-img">
+                        </div>
+                        <h2 class="main-text text-pink">Aloo Riskyaaa... 👋</h2>
+                        <p class="helper-text text-white">Klik untuk Geser! atau Swipe 👉</p>
+                    </div>
+                </div>
+
+                <!-- Halaman 2 (Peringatan Lucu) -->
+                <div class="slide-card">
+                    <div class="card-glass">
+                        <div class="sticker-container">
+                            <img src="sticker2.jpg" alt="Pentol Malu-Malu" class="sticker-img">
+                        </div>
+                        <h2 class="main-text text-white">Mmm... Baca pesan ini pas kamu lagi sendirian yaa 🤫</h2>
+                        <p class="helper-text text-pink">Swipe lagi yaa 👉</p>
+                    </div>
+                </div>
+
+                <!-- Halaman 3 (Inti Pesan - Penerimaan) -->
+                <div class="slide-card">
+                    <div class="card-glass">
+                        <div class="sticker-container">
+                            <img src="sticker3.jpg" alt="Pentol Pelukan Hati" class="sticker-img">
+                        </div>
+                        <h2 class="main-text text-white">
+                            Aku cuma mau bilang... <br>
+                            <span class="text-pink font-highlight">Makasih banyak yaa Riskya</span> udah mau menerima aku apa adanya, dengan segala kurang dan lebihku selama ini ❤️
+                        </h2>
+                        <p class="helper-text text-pink">Swipe lagi yaa 👉</p>
+                    </div>
+                </div>
+
+                <!-- Halaman 4 (Surat Cinta Singkat) -->
+                <div class="slide-card">
+                    <div class="card-glass">
+                        <div class="sticker-container">
+                            <img src="sticker4.jpg" alt="Pentol Jatuh Cinta" class="sticker-img">
+                        </div>
+                        <h2 class="main-text text-white">
+                            Kamu itu orang paling spesial yang pernah hadir di hidupku. <br>
+                            <span class="text-pink">Tetap sama-sama terus yaa</span>, jangan bosen sama aku! 🥰
+                        </h2>
+                        <p class="helper-text text-pink">Swipe terakhir 👉</p>
+                    </div>
+                </div>
+
+                <!-- Halaman 5 (Halaman Penutup Interaktif) -->
+                <div class="slide-card">
+                    <div class="card-glass">
+                        <!-- State 1: Tap Heart -->
+                        <div id="penutupInteract" class="penutup-interact">
+                            <h2 class="main-text text-white text-tap-heart">Tap Hatiku! 💖</h2>
+                            <button id="btnTapHeart" class="btn-heart-pulse" aria-label="Tap Heart">
+                                <span class="heart-icon">❤️</span>
+                            </button>
+                        </div>
+                        
+                        <!-- State 2: Final Message (Hidden Initially) -->
+                        <div id="penutupFinal" class="penutup-final hidden-opacity-slide">
+                            <h2 class="main-text text-white final-message-text">
+                                Terima kasih sudah membaca sampai habis, dan terima kasih untuk selebihnya ya Riskya! <br>
+                                <span class="text-pink font-highlight">I love you so much! ❤️🌹</span>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Navigation Dots -->
+        <div class="nav-dots" id="navDots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+            <span class="dot" data-index="3"></span>
+            <span class="dot" data-index="4"></span>
+        </div>
+    </div>
+
+    <!-- Script file -->
+    <script src="script.js"></script>
+</body>
+</html>
